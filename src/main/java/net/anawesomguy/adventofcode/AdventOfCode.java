@@ -115,7 +115,7 @@ public interface AdventOfCode {
 
     // main method
 
-    static void main(String... args) {
+    static void main() {
         // load services
         for (AdventOfCode aoc : ServiceLoader.load(AdventOfCode.class))
             try {
@@ -280,7 +280,7 @@ public interface AdventOfCode {
     static void getInputAndSolve(int year, @Range(from = 1, to = 25) int day, @NotNull PuzzleSupplier supplier) {
         try {
             solvePuzzleWithInput(year, day, supplier, getInput(year, day));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             System.err.printf("Exception occurred while solving puzzle for day %s of %s!%n", day, year);
             e.printStackTrace();
         } finally {
@@ -304,6 +304,7 @@ public interface AdventOfCode {
         solvePuzzleWithInput(year, supplier.day(), supplier, new ByteArrayInputStream(input.getBytes()));
     }
 
+    @SuppressWarnings("ConstantValue")
     static void solvePuzzleWithInput(int year, @Range(from = 1, to = 25) int day,
                                      @NotNull PuzzleSupplier supplier, @NotNull InputStream in) {
         System.out.printf("Solving: day %s, year %s.%n", day, year);
@@ -325,27 +326,40 @@ public interface AdventOfCode {
         double timeElapsed = (System.nanoTime() - before) / 1e6; // ms
         System.out.printf("Puzzle input supplied and initiated in %.3f ms.%n", timeElapsed);
 
-        long before1 = System.nanoTime();
-        long result1 = puzzle.solvePart1();
-        if (result1 < 0) {
-            System.err.printf("Got negative solution %s for part one!%n", result1);
-            return;
+        before = System.nanoTime();
+        try {
+            long result1 = puzzle.solvePart1();
+            double timeElapsed1 = (System.nanoTime() - before) / 1e6; // ms
+            if (result1 < 0) {
+                System.err.printf("Got negative solution %s for part one!%n", result1);
+            } else {
+                System.out.printf("Part one solved in %.3f ms!%n" +
+                                      "Result: %s%n", timeElapsed1, result1);
+            }
+            timeElapsed += timeElapsed1;
+        } catch (Throwable e) {
+            System.err.printf("Exception occurred while solving puzzle for day %s, part 1 of %s!%n", day, year);
+            e.printStackTrace();
         }
-        double timeElapsed1 = (System.nanoTime() - before1) / 1e6; // ms
-        System.out.printf("Part one solved in %.3f ms!%n" +
-                              "Result: %s%n", timeElapsed1, result1);
 
-        long before2 = System.nanoTime();
-        long result2 = puzzle.solvePart2();
-        double timeElapsed2 = (System.nanoTime() - before2) / 1e6; // ms
-        if (result2 < 0) {
-            System.err.printf("Got negative solution %s for part two!%n", result2);
-            return;
+        before = System.nanoTime();
+        try {
+            long result2 = puzzle.solvePart2();
+            double timeElapsed2 = (System.nanoTime() - before) / 1e6; // ms
+            if (result2 < 0) {
+                System.err.printf("Got negative solution %s for part two!%n", result2);
+            } else {
+                System.out.printf("Part two solved in %.3f ms!%n" +
+                                      "Result: %s%n",
+                                  timeElapsed2, result2);
+            }
+            timeElapsed += timeElapsed2;
+        } catch (Throwable e) {
+            System.err.printf("Exception occurred while solving puzzle for day %s, part 2 of %s!%n", day, year);
+            e.printStackTrace();
         }
-        System.out.printf("Part two solved in %.3f ms!%n" +
-                              "Result: %s%n" +
-                              "Total time for solve: %.3f ms.%n",
-                          timeElapsed2, result2, (timeElapsed + timeElapsed1 + timeElapsed2));
+
+        System.out.printf("Total time for solve: %.3f ms.%n", timeElapsed);
     }
 
     static void solveAndSubmit(Class<? extends Puzzle> clazz, boolean part1) {
@@ -363,6 +377,7 @@ public interface AdventOfCode {
         solveAndSubmit(year, PuzzleSupplier.from(clazz), part1);
     }
 
+    @SuppressWarnings("ConstantValue")
     static void solveAndSubmit(int year, PuzzleSupplier supplier, boolean part1) {
         int day = supplier.day();
         String partName = part1 ? "one" : "two";

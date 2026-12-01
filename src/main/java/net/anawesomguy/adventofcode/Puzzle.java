@@ -1,7 +1,9 @@
 package net.anawesomguy.adventofcode;
 
-import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.NotNullByDefault;
+import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Range;
+import org.jetbrains.annotations.UnknownNullability;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -15,6 +17,7 @@ import java.util.function.IntFunction;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
+@NotNullByDefault
 public interface Puzzle {
     /**
      * @param input the puzzle input as a stream, will be closed after this method is called
@@ -111,10 +114,10 @@ public interface Puzzle {
     @Range(from = 0, to = Long.MAX_VALUE)
     long solvePart2();
 
-    record PuzzleSupplier(int day, Supplier<Puzzle> supplier) implements Supplier<Puzzle>, Comparable<PuzzleSupplier> {
+    record PuzzleSupplier(int day, Supplier<@Nullable Puzzle> supplier) implements Supplier<Puzzle>, Comparable<PuzzleSupplier> {
         public static final PuzzleSupplier EMPTY = unordered(() -> null);
 
-        public static PuzzleSupplier unordered(Supplier<Puzzle> supplier) {
+        public static PuzzleSupplier unordered(Supplier<@Nullable Puzzle> supplier) {
             return new PuzzleSupplier(-1, supplier);
         }
 
@@ -125,6 +128,7 @@ public interface Puzzle {
                 new PuzzleSupplier(adventDay.day(), adventDay.exclude() ? () -> null : () -> instantiatePuzzle(clazz));
         }
 
+        @UnknownNullability
         static Puzzle instantiatePuzzle(Class<? extends Puzzle> clazz) {
             try {
                 Constructor<? extends Puzzle> constructor = clazz.getDeclaredConstructor();
@@ -140,22 +144,23 @@ public interface Puzzle {
         }
 
         @Override
+        @Nullable
         public Puzzle get() {
             return supplier.get();
         }
 
         @Override
-        public int compareTo(@NotNull PuzzleSupplier other) {
+        public int compareTo(PuzzleSupplier other) {
             return day > 0 ? Integer.compare(this.day, other.day) : 1; // unordered last
         }
     }
 
     static Function<String, boolean[]> toBooleanArrayMapper(char trueChar) {
         return s -> {
-            int len = s.length();
-            boolean[] b = new boolean[len];
-            while (len --> 0)
-                b[len] = s.charAt(len) == trueChar;
+            int n = s.length();
+            boolean[] b = new boolean[n];
+            while (n --> 0)
+                b[n] = s.charAt(n) == trueChar;
             return b;
         };
     }

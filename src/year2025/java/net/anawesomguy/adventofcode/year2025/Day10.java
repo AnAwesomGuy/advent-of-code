@@ -4,7 +4,6 @@ import net.anawesomguy.adventofcode.AdventDay;
 import net.anawesomguy.adventofcode.InvalidInputException;
 import net.anawesomguy.adventofcode.Puzzle;
 
-import java.util.Arrays;
 import java.util.stream.Stream;
 
 @AdventDay(day = 10)
@@ -18,21 +17,23 @@ public final class Day10 implements Puzzle.LineStreamed {
 
     @Override
     public long solvePart1() {
-        long result = 0;
-        for (var machine : machines) {
-            long fewest = Machine.fewestPresses(machine.lights(), machine.buttons());
-            result += fewest;
-        }
-        return result;
+        // long result = 0;
+        // for (var machine : machines) {
+        //     long fewest = Machine.fewestPresses(machine.lights(), machine.buttons());
+        //     result += fewest;
+        // }
+        // return result;
+        return 0; //TODO
     }
 
     @Override
     public long solvePart2() {
-        return Arrays.stream(machines)
-                     .parallel()
-                     .mapToLong(Machine::fewestPresses)
-                     .peek(System.out::println)
-                     .sum();
+        long result = 0;
+        for (var machine : machines) {
+            long fewest = Machine.fewestPresses(machine.buttons(), machine.joltages());
+            result += fewest;
+        }
+        return result;
     }
 
     // lights is a "bit set" from left to right, same with buttons
@@ -86,6 +87,7 @@ public final class Day10 implements Puzzle.LineStreamed {
         }
 
         private static long presses(char lights, char[] buttons, int start, long depth) {
+            // probably fast enough not to need memoization
             long largest = Long.MIN_VALUE;
             for (int i = start, len = buttons.length; i < len; i++) {
                 char button = buttons[i];
@@ -100,47 +102,42 @@ public final class Day10 implements Puzzle.LineStreamed {
             return largest;
         }
 
-        public long fewestPresses() {
-            var shorts = new short[joltages.length];
-            long depth = 4;
-            while (true) {
-                long press = presses(lights, buttons, depth += 6, joltages, shorts);
-                if (press != Long.MIN_VALUE)
-                    return depth - press + 1;
-            }
+        public static long fewestPresses(char[] buttons, short[] joltages) {
+            return 0L;
         }
 
-        private static long presses(char lights, char[] buttons, long depth, short[] joltagesTarget, short[] joltages) {
-            long largest = Long.MIN_VALUE;
-            long newDepth = depth;
-            outer:
-            for (char button : buttons) {
-                boolean valid = true;
-                short[] joltagesCopy = Arrays.copyOf(joltages, joltagesTarget.length);
-                {
-                    int i = 0;
-                    char buttonC = button;
-                    do {
-                        if ((buttonC >>> 15 & 1) == 0) {
-                            i++;
-                            continue;
-                        }
-                        short targetJoltage = joltagesTarget[i];
-                        short joltage = ++joltagesCopy[i++]; // 0 or 1
-                        if (joltage > targetJoltage)
-                            continue outer;
-                        valid &= joltage == targetJoltage;
-                    } while ((buttonC <<= 1) != 0);
-                }
-                if (valid)
-                    return depth;
-                if (newDepth > 1) {
-                    long press = presses((char)(lights ^ button), buttons, newDepth - 1, joltagesTarget, joltagesCopy);
-                    if (press > largest && (newDepth = depth - (largest = press)) == 1)
-                        return press;
-                }
+        private static short[] pressesJoltages(char lights, char[] buttons, int start, short[] joltages) {
+            for (int i = start, len = buttons.length; i < len;) {
+                char button = buttons[i++];
+                if (i == len)
+                    return null;
+                short[] newJoltages = incrementJoltages(button, joltages);
+                if (lights == button)
+                    return newJoltages;
+                newJoltages = pressesJoltages((char)(lights ^ button), buttons, i + 1, newJoltages);
+                if (newJoltages != null)
+                    return newJoltages;
             }
-            return largest;
+            return null;
+        }
+
+        private static char targetLightsFrom(short[] joltages) {
+            char lights = 0;
+            for (int i = 0, len = joltages.length; i < len; i++)
+                if (joltages[i] % 2 == 1)
+                    lights |= (char)(0x8000 >>> i);
+            return lights;
+        }
+
+        private static short[] incrementJoltages(char button, short[] joltages) {
+            joltages = joltages.clone();
+            int i = 0;
+            do {
+                if ((button & 0x8000) != 0) // highest bit is set
+                    joltages[i]++;
+                i++;
+            } while ((button <<= 1) != 0);
+            return joltages;
         }
     }
 }

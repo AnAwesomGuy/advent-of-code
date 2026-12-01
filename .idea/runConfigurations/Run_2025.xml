@@ -2,7 +2,6 @@
   <configuration default="false" name="Run 2025" type="Application" factoryName="Application">
     <option name="MAIN_CLASS_NAME" value="net.anawesomguy.adventofcode.year2025.AOC2025" />
     <module name="adventofcode.year2025" />
-    <shortenClasspath name="NONE" />
     <option name="VM_PARAMETERS" value="-Xmx32M" />
     <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/build" />
   </configuration>

@@ -7,7 +7,7 @@ import net.anawesomguy.adventofcode.AdventYear;
 public final class AOC2024 implements AdventOfCode.Annotated {
     public static final int YEAR = 2024;
 
-    public static void main(String... args) {
-        AdventOfCode.main(args);
+    static void main() {
+        AdventOfCode.main();
     }
 }
