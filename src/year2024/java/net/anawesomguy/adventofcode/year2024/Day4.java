@@ -5,6 +5,7 @@ import it.unimi.dsi.fastutil.ints.IntList;
 import net.anawesomguy.adventofcode.AdventDay;
 import net.anawesomguy.adventofcode.InvalidInputException;
 import net.anawesomguy.adventofcode.Puzzle.LineStreamed;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -18,7 +19,7 @@ public final class Day4 implements LineStreamed {
     private final List<IntList> aIndices = new ArrayList<>(140);
 
     @Override
-    public void input(Stream<String> stream) throws InvalidInputException {
+    public void input(@NotNull Stream<String> stream) throws InvalidInputException {
         this.crossword = stream.map(s -> {
             int length = s.length();
             XMASLetter[] letters = new XMASLetter[length];

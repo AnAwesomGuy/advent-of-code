@@ -5,6 +5,7 @@ import it.unimi.dsi.fastutil.longs.LongLongPair;
 import net.anawesomguy.adventofcode.AdventDay;
 import net.anawesomguy.adventofcode.InvalidInputException;
 import net.anawesomguy.adventofcode.Puzzle;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.stream.Stream;
 
@@ -13,7 +14,7 @@ public final class Day9 implements Puzzle.LineStreamed {
     private LongLongPair[] locations;
 
     @Override
-    public void input(Stream<String> lines) throws InvalidInputException {
+    public void input(@NotNull Stream<String> lines) throws InvalidInputException {
         locations = lines.map(s -> {
             String[] split = s.split(",");
             return new LongLongImmutablePair(Integer.parseInt(split[0]), Integer.parseInt(split[1]));

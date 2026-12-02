@@ -402,7 +402,7 @@ public interface AdventOfCode {
         long beforeSolve = System.nanoTime();
         long result = part1 ? puzzle.solvePart1() : puzzle.solvePart2();
         if (result < 0) {
-            System.err.printf("Got negative solution %s for part %s!2n", result, partName);
+            System.err.printf("Got negative solution %s for part %s!%n", result, partName);
             return;
         }
         System.out.printf("Part %s solved in %.3f ms!%n" +

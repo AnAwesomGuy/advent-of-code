@@ -11,6 +11,7 @@ import it.unimi.dsi.fastutil.ints.IntSet;
 import net.anawesomguy.adventofcode.AdventDay;
 import net.anawesomguy.adventofcode.InvalidInputException;
 import net.anawesomguy.adventofcode.Puzzle;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.function.IntToLongFunction;
 import java.util.stream.Stream;
@@ -24,7 +25,7 @@ public final class Day11 implements Puzzle.LineStreamed {
     private Int2ObjectMap<IntList> rack;
 
     @Override
-    public void input(Stream<String> lines) throws InvalidInputException {
+    public void input(@NotNull Stream<String> lines) throws InvalidInputException {
         rack = lines.collect(
             Int2ObjectOpenHashMap::new,
             (map, s) -> {

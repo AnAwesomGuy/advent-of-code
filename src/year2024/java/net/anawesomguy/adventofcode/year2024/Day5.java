@@ -6,6 +6,7 @@ import net.anawesomguy.adventofcode.InvalidInputException;
 import net.anawesomguy.adventofcode.Puzzle.LineStreamed;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +21,7 @@ public final class Day5 implements LineStreamed {
     private List<int[]> section2;
 
     @Override
-    public void input(Stream<String> lines) throws InvalidInputException {
+    public void input(@NotNull Stream<String> lines) throws InvalidInputException {
         Pair<List<IntIntPair>, List<int[]>> pair =
             lines.sequential()
                  .collect(() -> new ImmutablePair<>(new ArrayList<>(), new ArrayList<>()),

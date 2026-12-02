@@ -3,13 +3,14 @@ package net.anawesomguy.adventofcode.year2025;
 import net.anawesomguy.adventofcode.AdventDay;
 import net.anawesomguy.adventofcode.InvalidInputException;
 import net.anawesomguy.adventofcode.Puzzle;
+import org.jetbrains.annotations.NotNull;
 
 @AdventDay(day = 3)
 public final class Day3 implements Puzzle.SingleLine {
     private String[] lines;
 
     @Override
-    public void input(String singleLine) throws InvalidInputException {
+    public void input(@NotNull String singleLine) throws InvalidInputException {
         this.lines = singleLine.split("\n");
     }
 

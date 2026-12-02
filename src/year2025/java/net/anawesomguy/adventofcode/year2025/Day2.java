@@ -4,6 +4,7 @@ import it.unimi.dsi.fastutil.longs.LongLongPair;
 import net.anawesomguy.adventofcode.AdventDay;
 import net.anawesomguy.adventofcode.InvalidInputException;
 import net.anawesomguy.adventofcode.Puzzle;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Arrays;
 import java.util.regex.Pattern;
@@ -13,7 +14,7 @@ public final class Day2 implements Puzzle.SingleLine {
     private LongLongPair[] ids;
 
     @Override
-    public void input(String singleLine) throws InvalidInputException {
+    public void input(@NotNull String singleLine) throws InvalidInputException {
         ids = Arrays.stream(singleLine.split(",")).filter(s -> !s.startsWith("0") && !s.contains("-0")).map(s -> {
             String[] ss = s.split("-");
             return LongLongPair.of(Long.parseLong(ss[0]), Long.parseLong(ss[1].trim()));

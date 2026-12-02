@@ -73,7 +73,7 @@ public interface Puzzle {
     interface SingleLine extends Puzzle {
         @Override
         default void input(InputStream input) throws IOException, InvalidInputException {
-            input(new String(input.readAllBytes()));
+            input(new String(input.readAllBytes()).stripTrailing());
         }
 
         /**

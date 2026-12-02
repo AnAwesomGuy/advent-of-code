@@ -5,6 +5,7 @@ import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
 import net.anawesomguy.adventofcode.AdventDay;
 import net.anawesomguy.adventofcode.InvalidInputException;
 import net.anawesomguy.adventofcode.Puzzle;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Comparator;
 import java.util.stream.Stream;
@@ -14,9 +15,8 @@ public final class Day1 implements Puzzle.LineStreamed {
     private Int2IntMap frequencies;
 
     @Override
-    public void input(Stream<String> lines) throws InvalidInputException {
+    public void input(@NotNull Stream<String> lines) throws InvalidInputException {
         this.frequencies = lines.mapToInt(Integer::parseInt)
-                                .sorted()
                                 .collect(Int2IntOpenHashMap::new,
                                          (m, value) -> m.mergeInt(value, 1, Integer::sum),
                                          Int2IntMap::putAll);

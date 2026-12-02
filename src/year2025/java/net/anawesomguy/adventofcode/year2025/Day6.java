@@ -3,6 +3,7 @@ package net.anawesomguy.adventofcode.year2025;
 import net.anawesomguy.adventofcode.AdventDay;
 import net.anawesomguy.adventofcode.InvalidInputException;
 import net.anawesomguy.adventofcode.Puzzle;
+import org.jetbrains.annotations.NotNull;
 
 @AdventDay(day = 6)
 public final class Day6 implements Puzzle.SingleLine {
@@ -10,7 +11,7 @@ public final class Day6 implements Puzzle.SingleLine {
     private boolean[] operations; // true for *, false for +
 
     @Override
-    public void input(String singleLine) throws InvalidInputException {
+    public void input(@NotNull String singleLine) throws InvalidInputException {
         String[] lines = singleLine.split("\n");
         int lineLength = lines[0].length();
         int numLines = lines.length - 1;

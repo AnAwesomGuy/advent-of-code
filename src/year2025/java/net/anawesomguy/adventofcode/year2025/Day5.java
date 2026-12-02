@@ -5,6 +5,7 @@ import it.unimi.dsi.fastutil.longs.LongLongPair;
 import net.anawesomguy.adventofcode.AdventDay;
 import net.anawesomguy.adventofcode.InvalidInputException;
 import net.anawesomguy.adventofcode.Puzzle;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Arrays;
 import java.util.Comparator;
@@ -15,7 +16,7 @@ public final class Day5 implements Puzzle.SingleLine {
     private long[] available;
 
     @Override
-    public void input(String string) throws InvalidInputException {
+    public void input(@NotNull String string) throws InvalidInputException {
         String[] ss = string.split("\n\n");
         ranges = Arrays.stream(ss[0].split("\n")).map(s -> {
             String[] range = s.split("-");

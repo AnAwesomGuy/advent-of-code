@@ -40,7 +40,7 @@ public final class Day8 implements Puzzle.LineStreamed {
     private LongLongPair[] pairsByDistance;
 
     @Override
-    public void input(Stream<String> lines) throws InvalidInputException {
+    public void input(@NotNull Stream<String> lines) throws InvalidInputException {
         long[] junctionBoxes = lines.mapToLong(Day8::posFromString).toArray();
         int len = this.junctionCount = junctionBoxes.length;
         List<LongLongPair> distances = new ArrayList<>(len * (len - 1) / 2);

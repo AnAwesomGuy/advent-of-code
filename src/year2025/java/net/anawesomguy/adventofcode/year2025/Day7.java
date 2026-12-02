@@ -3,6 +3,7 @@ package net.anawesomguy.adventofcode.year2025;
 import net.anawesomguy.adventofcode.AdventDay;
 import net.anawesomguy.adventofcode.InvalidInputException;
 import net.anawesomguy.adventofcode.Puzzle;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +14,7 @@ public final class Day7 implements Puzzle.SingleLine {
     private boolean[][] splittersMap;
 
     @Override
-    public void input(String singleLine) throws InvalidInputException {
+    public void input(@NotNull String singleLine) throws InvalidInputException {
         String[] lines = singleLine.split("\n");
         startingCol = lines[0].indexOf('S');
         List<boolean[]> list = new ArrayList<>(lines.length / 2);

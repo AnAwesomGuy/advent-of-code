@@ -6,6 +6,7 @@ import net.anawesomguy.adventofcode.AdventDay;
 import net.anawesomguy.adventofcode.InvalidInputException;
 import net.anawesomguy.adventofcode.Puzzle.LineBased;
 import org.apache.commons.lang3.StringUtils;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
 
@@ -15,7 +16,7 @@ public final class Day1 implements LineBased {
     private final IntList rightColumn = new IntArrayList(1000);
 
     @Override
-    public void input(String line) {
+    public void input(@NotNull String line) {
         String[] numbers = StringUtils.split(line);
         if (numbers.length != 2)
             throw new InvalidInputException(line);

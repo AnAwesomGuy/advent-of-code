@@ -4,6 +4,7 @@ import net.anawesomguy.adventofcode.AdventDay;
 import net.anawesomguy.adventofcode.InvalidInputException;
 import net.anawesomguy.adventofcode.Puzzle.LineBased;
 import org.apache.commons.lang3.ArrayUtils;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +15,7 @@ public final class Day2 implements LineBased {
     private static final int MAX_JUMP = 3;
 
     @Override
-    public void input(String line) throws InvalidInputException {
+    public void input(@NotNull String line) throws InvalidInputException {
         String[] split = line.split(" ");
         int length = split.length;
         if (length < 2)

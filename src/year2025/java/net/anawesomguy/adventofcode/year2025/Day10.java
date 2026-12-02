@@ -3,6 +3,7 @@ package net.anawesomguy.adventofcode.year2025;
 import net.anawesomguy.adventofcode.AdventDay;
 import net.anawesomguy.adventofcode.InvalidInputException;
 import net.anawesomguy.adventofcode.Puzzle;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.stream.Stream;
 
@@ -11,7 +12,7 @@ public final class Day10 implements Puzzle.LineStreamed {
     private Machine[] machines;
 
     @Override
-    public void input(Stream<String> lines) throws InvalidInputException {
+    public void input(@NotNull Stream<String> lines) throws InvalidInputException {
         machines = lines.map(Machine::fromString).toArray(Machine[]::new);
     }
 
