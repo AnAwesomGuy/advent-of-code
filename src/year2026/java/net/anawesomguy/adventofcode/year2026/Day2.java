@@ -41,10 +41,8 @@ public final class Day2 implements Puzzle.SingleLine {
         for (int i = 0; i < robotInstructions.length(); i++)
             counts[colorToIndex(robotInstructions.charAt(i))]++;
 
-        int result = 0;
-        if (counts[0] > 0) // special handling for r
-            result += counts[0] * WAYPOINT_COUNT;
-        // r was already checked, check vbgyo (in that order)
+        int result = counts[0] * WAYPOINT_COUNT; // special handling for r
+        // r was already checked, check vbgyo (in that order) (it's reversed order because that get's the furthest distance)
         for (int previous = 0, cur = WAYPOINT_COUNT - 1; cur > 0; cur--) {
             if (counts[cur] > 0) {
                 result += (cur > previous ? counts[cur] - 1 : counts[cur]) * WAYPOINT_COUNT + cur - previous;
