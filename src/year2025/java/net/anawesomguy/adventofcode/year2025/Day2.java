@@ -10,7 +10,7 @@ import java.util.Arrays;
 import java.util.regex.Pattern;
 
 @AdventDay(day = 2)
-public final class Day2 implements Puzzle.SingleLine {
+public final class Day2 implements Puzzle {
     private LongLongPair[] ids;
 
     @Override

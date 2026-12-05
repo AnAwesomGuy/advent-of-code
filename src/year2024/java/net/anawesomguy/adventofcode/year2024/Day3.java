@@ -9,7 +9,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 @AdventDay(day = 3)
-public final class Day3 implements Puzzle.SingleLine {
+public final class Day3 implements Puzzle {
     private static final Pattern MUL_REGEX = Pattern.compile("mul\\((\\d{1,3}),(\\d{1,3})\\)");
     private String input = "";
 

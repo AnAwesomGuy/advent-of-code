@@ -2,28 +2,31 @@ package net.anawesomguy.adventofcode.year2024;
 
 import net.anawesomguy.adventofcode.AdventDay;
 import net.anawesomguy.adventofcode.InvalidInputException;
-import net.anawesomguy.adventofcode.Puzzle.LineBased;
+import net.anawesomguy.adventofcode.Puzzle;
 import org.apache.commons.lang3.ArrayUtils;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 @AdventDay(day = 2)
-public final class Day2 implements LineBased {
+public final class Day2 implements Puzzle.LineStreamed {
     private final List<int[]> reports = new ArrayList<>();
     private static final int MAX_JUMP = 3;
 
     @Override
-    public void input(@NotNull String line) throws InvalidInputException {
-        String[] split = line.split(" ");
-        int length = split.length;
-        if (length < 2)
-            throw new InvalidInputException(line);
-        int[] levels = new int[length];
-        for (int i = 0; i < length; i++)
-            levels[i] = Integer.parseInt(split[i]);
-        reports.add(levels);
+    public void input(@NotNull Stream<String> input) throws InvalidInputException {
+        input.forEachOrdered(line -> {
+            String[] split = line.split(" ");
+            int length = split.length;
+            if (length < 2)
+                throw new InvalidInputException(line);
+            int[] levels = new int[length];
+            for (int i = 0; i < length; i++)
+                levels[i] = Integer.parseInt(split[i]);
+            reports.add(levels);
+        });
     }
 
     @Override

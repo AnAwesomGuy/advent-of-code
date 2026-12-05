@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @AdventDay(day = 7)
-public final class Day7 implements Puzzle.SingleLine {
+public final class Day7 implements Puzzle {
     private int startingCol;
     private boolean[][] splittersMap;
 

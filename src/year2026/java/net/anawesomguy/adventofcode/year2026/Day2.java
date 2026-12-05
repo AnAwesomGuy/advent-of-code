@@ -6,7 +6,7 @@ import net.anawesomguy.adventofcode.Puzzle;
 import org.jetbrains.annotations.NotNull;
 
 @AdventDay(day = 2)
-public final class Day2 implements Puzzle.SingleLine {
+public final class Day2 implements Puzzle {
     // roygbv
     private static final int WAYPOINT_COUNT = 6;
 
@@ -22,7 +22,10 @@ public final class Day2 implements Puzzle.SingleLine {
         int result = 0;
         String robotInstructions = this.robotInstructions;
         for (int i = 0; i < robotInstructions.length(); i++) {
-            int offset = colorToIndex(robotInstructions.charAt(i));
+            char c = robotInstructions.charAt(i);
+            if (c == '\n')
+                return result;
+            int offset = colorToIndex(c);
             // strange math but it works so idrc
             int temp = ((result - offset) / WAYPOINT_COUNT) * WAYPOINT_COUNT + offset;
             result = temp <= result ? // if the next color is the same color that we're on right now
@@ -38,8 +41,12 @@ public final class Day2 implements Puzzle.SingleLine {
         int[] counts = new int[WAYPOINT_COUNT];
 
         String robotInstructions = this.robotInstructions;
-        for (int i = 0; i < robotInstructions.length(); i++)
-            counts[colorToIndex(robotInstructions.charAt(i))]++;
+        for (int i = 0; i < robotInstructions.length(); i++) {
+            char c = robotInstructions.charAt(i);
+            if (c == '\n')
+                break;
+            counts[colorToIndex(c)]++;
+        }
 
         int result = counts[0] * WAYPOINT_COUNT; // special handling for r
         // r was already checked, check vbgyo (in that order) (it's reversed order because that get's the furthest distance)

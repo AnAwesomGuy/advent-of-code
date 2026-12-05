@@ -6,7 +6,7 @@ import net.anawesomguy.adventofcode.Puzzle;
 import org.jetbrains.annotations.NotNull;
 
 @AdventDay(day = 6)
-public final class Day6 implements Puzzle.SingleLine {
+public final class Day6 implements Puzzle {
     private String[][] numbers;
     private boolean[] operations; // true for *, false for +
 

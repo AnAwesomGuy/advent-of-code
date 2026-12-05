@@ -6,7 +6,7 @@ import net.anawesomguy.adventofcode.Puzzle;
 import org.jetbrains.annotations.NotNull;
 
 @AdventDay(day = 3)
-public final class Day3 implements Puzzle.SingleLine {
+public final class Day3 implements Puzzle {
     private String[] lines;
 
     @Override

@@ -6,7 +6,7 @@ import net.anawesomguy.adventofcode.Puzzle;
 import org.jetbrains.annotations.NotNull;
 
 @AdventDay(day = 3)
-public final class Day3 implements Puzzle.SingleLine {
+public final class Day3 implements Puzzle {
     // 2d array, where true means there is a tree there
     private boolean[][] map;
 
@@ -94,6 +94,7 @@ public final class Day3 implements Puzzle.SingleLine {
                     // if it finds a tree in that area, it is either the upper right corner or the lower right corner
                     // if a tree is found in that area it does some bounds check then checks if
                     //   there is a tree in the other 2 corners, which is calculated based on the distance from i j and i2 j2
+                    // like n^4 time or something but still runs in <15ms on my machine so *shrug*
                     for (int j2 = j1; j2 <= rowLength1; j2++) {
                         if (!map[i2][j2])
                             continue;
@@ -127,5 +128,4 @@ public final class Day3 implements Puzzle.SingleLine {
         }
         return result;
     }
-
 }

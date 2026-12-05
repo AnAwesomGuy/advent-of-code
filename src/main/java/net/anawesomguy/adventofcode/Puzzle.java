@@ -1,17 +1,16 @@
 package net.anawesomguy.adventofcode;
 
+import it.unimi.dsi.fastutil.chars.Char2ByteFunction;
+import it.unimi.dsi.fastutil.chars.Char2IntFunction;
+import it.unimi.dsi.fastutil.chars.Char2LongFunction;
+import it.unimi.dsi.fastutil.chars.CharPredicate;
 import org.jetbrains.annotations.NotNullByDefault;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Range;
 import org.jetbrains.annotations.UnknownNullability;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.UncheckedIOException;
 import java.lang.reflect.Constructor;
-import java.util.Scanner;
+import java.util.Arrays;
 import java.util.function.Function;
 import java.util.function.IntFunction;
 import java.util.function.Supplier;
@@ -20,9 +19,9 @@ import java.util.stream.Stream;
 @NotNullByDefault
 public interface Puzzle {
     /**
-     * @param input the puzzle input as a stream, will be closed after this method is called
+     * @param input the puzzle input in a single string
      */
-    void input(InputStream input) throws IOException, InvalidInputException;
+    void input(String input) throws InvalidInputException;
 
     /**
      * Used to run common code between both parts. Can be assumed to be called before {@link #solvePart1()} and {@link #solvePart2()}.
@@ -30,70 +29,13 @@ public interface Puzzle {
     default void init() {
     }
 
-    interface WithBufferedReader extends Puzzle {
-        default void input(InputStream input) throws IOException, InvalidInputException {
-            try (BufferedReader reader = new BufferedReader(new InputStreamReader(input))) {
-                input(reader);
-            }
-        }
-
-        /**
-         * @param input the puzzle input as a reader, will be closed after this method is called
-         */
-        void input(BufferedReader input) throws IOException, InvalidInputException;
-    }
-
-    interface WithScanner extends Puzzle {
-        default void input(InputStream input) throws IOException, InvalidInputException {
-            try (Scanner scanner = new Scanner(input)) {
-                input(scanner);
-            }
-        }
-
-        /**
-         * @param input the puzzle input as a reader, will be closed after this method is called
-         */
-        void input(Scanner input) throws IOException, InvalidInputException;
-    }
-
-    interface LineBased extends WithBufferedReader {
+    // don't feel like changing existing solutions
+    @SuppressWarnings("DeprecatedIsStillUsed")
+    @Deprecated
+    interface LineStreamed extends Puzzle {
         @Override
-        default void input(BufferedReader input) throws IOException, InvalidInputException {
-            String str;
-            while ((str = input.readLine()) != null)
-                input(str);
-        }
-
-        /**
-         * @param line a line of the puzzle input
-         */
-        void input(String line) throws InvalidInputException;
-    }
-
-    interface SingleLine extends Puzzle {
-        @Override
-        default void input(InputStream input) throws IOException, InvalidInputException {
-            input(new String(input.readAllBytes()).stripTrailing());
-        }
-
-        /**
-         * @param singleLine the puzzles input, as a single line
-         */
-        void input(String singleLine) throws InvalidInputException;
-    }
-
-    interface LineStreamed extends WithBufferedReader {
-        @Override
-        default void input(BufferedReader input) throws UncheckedIOException, InvalidInputException {
-            try (Stream<String> lines = input.lines().onClose(() -> {
-                try {
-                    input.close();
-                } catch (IOException e) {
-                    throw new UncheckedIOException(e);
-                }
-            })) {
-                input(lines);
-            }
+        default void input(String input) throws InvalidInputException {
+            input(Arrays.stream(input.split("\n")));
         }
 
         /**
@@ -114,7 +56,8 @@ public interface Puzzle {
     @Range(from = 0, to = Long.MAX_VALUE)
     long solvePart2();
 
-    record PuzzleSupplier(int day, Supplier<@Nullable Puzzle> supplier) implements Supplier<Puzzle>, Comparable<PuzzleSupplier> {
+    record PuzzleSupplier(int day,
+                          Supplier<@Nullable Puzzle> supplier) implements Supplier<Puzzle>, Comparable<PuzzleSupplier> {
         public static final PuzzleSupplier EMPTY = unordered(() -> null);
 
         public static PuzzleSupplier unordered(Supplier<@Nullable Puzzle> supplier) {
@@ -155,13 +98,55 @@ public interface Puzzle {
         }
     }
 
+    // UTIL METHODS //
+
     static Function<String, boolean[]> toBooleanArrayMapper(char trueChar) {
         return s -> {
             int n = s.length();
             boolean[] b = new boolean[n];
-            while (n --> 0)
+            while (n-- > 0)
                 b[n] = s.charAt(n) == trueChar;
             return b;
+        };
+    }
+
+    static Function<String, boolean[]> toBooleanArrayMapper(CharPredicate predicate) {
+        return s -> {
+            int n = s.length();
+            boolean[] b = new boolean[n];
+            while (n-- > 0)
+                b[n] = predicate.test(s.charAt(n));
+            return b;
+        };
+    }
+
+    static Function<String, byte[]> toByteArrayMapper(Char2ByteFunction mapper) {
+        return s -> {
+            int n = s.length();
+            byte[] output = new byte[n];
+            while (n-- > 0)
+                output[n] = mapper.apply(s.charAt(n));
+            return output;
+        };
+    }
+
+    static Function<String, int[]> toIntArrayMapper(Char2IntFunction mapper) {
+        return s -> {
+            int n = s.length();
+            int[] output = new int[n];
+            while (n-- > 0)
+                output[n] = mapper.apply(s.charAt(n));
+            return output;
+        };
+    }
+
+    static Function<String, long[]> toLongArrayMapper(Char2LongFunction mapper) {
+        return s -> {
+            int n = s.length();
+            long[] output = new long[n];
+            while (n-- > 0)
+                output[n] = mapper.apply(s.charAt(n));
+            return output;
         };
     }
 

@@ -10,9 +10,7 @@ import net.anawesomguy.adventofcode.Puzzle.PuzzleSupplier;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Range;
 
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.net.CookieHandler;
 import java.net.CookieManager;
 import java.net.HttpCookie;
@@ -32,7 +30,6 @@ import java.util.ServiceLoader;
 import java.util.function.Supplier;
 
 import static net.anawesomguy.adventofcode.AOCStatics.EMPTY_PUZZLES;
-import static net.anawesomguy.adventofcode.AOCStatics.NULLS_LAST;
 import static net.anawesomguy.adventofcode.AOCStatics.PUZZLES_BY_YEAR;
 import static net.anawesomguy.adventofcode.AOCStatics.WALKER;
 
@@ -134,7 +131,7 @@ public interface AdventOfCode {
 
     URI AOC_URI = URI.create("https://adventofcode.com/");
     Path CACHE_PATH = Path.of(".aoc_cache");
-    // DON'T CLOSE
+    // DON'T CLOSE THIS
     Supplier<HttpClient> LAZY_HTTP_CLIENT = Suppliers.memoize(
         () -> HttpClient.newBuilder()
                         .cookieHandler(CookieHandler.getDefault())
@@ -190,14 +187,14 @@ public interface AdventOfCode {
         if (oldPuzzles == null) {
             if (length != 25)
                 puzzles = Arrays.copyOf(puzzles, 25);
-            Arrays.sort(puzzles, NULLS_LAST);
+            Arrays.sort(puzzles, Comparator.nullsLast(Comparator.naturalOrder()));
             PUZZLES_BY_YEAR.put(year, puzzles);
         } else {
             assert oldPuzzles.length == 25;
             for (int i = 0, j = 0; i < 25/*oldPuzzles.length*/; i++)
                 if (oldPuzzles[i] == null)
                     oldPuzzles[i] = puzzles[j++];
-            Arrays.sort(oldPuzzles, NULLS_LAST);
+            Arrays.sort(oldPuzzles, Comparator.nullsLast(Comparator.naturalOrder()));
             // if (j != length) // puzzles wasn't fully fitted into oldPuzzles
         }
     }
@@ -238,27 +235,37 @@ public interface AdventOfCode {
         if (puzzles == null)
             throw new IllegalArgumentException();
 
-        getInputAndSolve(year, day, Objects.requireNonNull(puzzles[day - 1], () -> String.format(
-            "no solution has been added for year %s, day %s", year, day)));
+        getInputAndSolve(year, day,
+                         Objects.requireNonNull(
+                             puzzles[day - 1],
+                             () -> String.format("no solution has been added for year %s, day %s", year, day)
+                         ));
     }
 
-    static InputStream getInput(int year, @Range(from = 1, to = 25) int day) throws IOException {
+    static String getInput(int year, @Range(from = 1, to = 25) int day) throws IOException {
         String inputPath = String.format("%s/day/%s/input", year, day);
         Path path = CACHE_PATH.resolve(inputPath);
         if (!Files.exists(path)) {
             Files.createDirectories(path.getParent());
             try {
-                path = LAZY_HTTP_CLIENT.get()
-                                       .send(
-                                           HttpRequest.newBuilder(AOC_URI.resolve(inputPath))
-                                                      .GET().build(),
-                                           BodyHandlers.ofFile(path))
-                                       .body();
+                HttpResponse<String> response = LAZY_HTTP_CLIENT.get()
+                                                                .send(
+                                                                    HttpRequest.newBuilder(AOC_URI.resolve(inputPath))
+                                                                               .GET().build(),
+                                                                    BodyHandlers.ofString());
+                if (response.statusCode() == 200)
+                    return response.body();
+                throw new IOException(
+                    "Error getting input from " + inputPath + "! Got status code " +
+                        (response.statusCode() == 400 ?
+                            "400. This means that your session cookie is invalid or not set, you must set the AOC_SESSION environment variable" :
+                            response.statusCode() == 404 ? "404. This means that this day's puzzle hasn't been released yet" : response.statusCode()) +
+                        ". Got response: " + response.body());
             } catch (InterruptedException e) {
                 throw new IOException("sending request to /" + inputPath, e);
             }
-        }
-        return Files.newInputStream(path);
+        } else
+            return Files.readString(path);
     }
 
     static void getInputAndSolve(Class<? extends Puzzle> clazz) {
@@ -301,12 +308,12 @@ public interface AdventOfCode {
         } else
             year = adventYear.year();
         PuzzleSupplier supplier = PuzzleSupplier.from(clazz);
-        solvePuzzleWithInput(year, supplier.day(), supplier, new ByteArrayInputStream(input.getBytes()));
+        solvePuzzleWithInput(year, supplier.day(), supplier, input);
     }
 
     @SuppressWarnings("ConstantValue")
     static void solvePuzzleWithInput(int year, @Range(from = 1, to = 25) int day,
-                                     @NotNull PuzzleSupplier supplier, @NotNull InputStream in) {
+                                     @NotNull PuzzleSupplier supplier, @NotNull String input) {
         System.out.printf("Solving: day %s, year %s.%n", day, year);
 
         long before = System.nanoTime();
@@ -315,10 +322,10 @@ public interface AdventOfCode {
             System.out.println("Got null puzzle, cancelling!");
             return;
         }
-        try (in) {
-            puzzle.input(in);
-        } catch (IOException e) {
-            System.err.println("Exception occurred during puzzle input read, cancelling!");
+        try {
+            puzzle.input(input);
+        } catch (InvalidInputException e) {
+            System.err.printf("Exception occurred while supplying input for day %s of %s!%n", day, year);
             e.printStackTrace();
             return;
         }
@@ -389,10 +396,14 @@ public interface AdventOfCode {
             System.out.println("Got null puzzle, cancelling!");
             return;
         }
-        try (InputStream in = getInput(year, day)) {
-            puzzle.input(in);
+        try {
+            puzzle.input(getInput(year, day));
         } catch (IOException e) {
             System.err.println("Exception occurred during puzzle input read, cancelling!");
+            e.printStackTrace();
+            return;
+        } catch (InvalidInputException e) {
+            System.err.printf("Exception occurred while supplying input for day %s of %s!%n", day, year);
             e.printStackTrace();
             return;
         }
@@ -441,7 +452,6 @@ final class AOCStatics {
         throw new AssertionError();
     }
 
-    static final Comparator<PuzzleSupplier> NULLS_LAST = Comparator.nullsLast(Comparator.naturalOrder());
     static final PuzzleSupplier[] EMPTY_PUZZLES = new PuzzleSupplier[0];
     static final Int2ObjectSortedMap<@NotNull PuzzleSupplier[]>
         PUZZLES_BY_YEAR = new Int2ObjectRBTreeMap<>(IntComparators.OPPOSITE_COMPARATOR);

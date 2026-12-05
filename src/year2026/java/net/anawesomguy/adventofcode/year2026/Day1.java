@@ -7,19 +7,20 @@ import net.anawesomguy.adventofcode.InvalidInputException;
 import net.anawesomguy.adventofcode.Puzzle;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Arrays;
 import java.util.Comparator;
-import java.util.stream.Stream;
 
 @AdventDay(day = 1)
-public final class Day1 implements Puzzle.LineStreamed {
+public final class Day1 implements Puzzle {
     private Int2IntMap frequencies;
 
     @Override
-    public void input(@NotNull Stream<String> lines) throws InvalidInputException {
-        this.frequencies = lines.mapToInt(Integer::parseInt)
-                                .collect(Int2IntOpenHashMap::new,
-                                         (m, value) -> m.mergeInt(value, 1, Integer::sum),
-                                         Int2IntMap::putAll);
+    public void input(@NotNull String input) throws InvalidInputException {
+        this.frequencies = Arrays.stream(input.split("\n"))
+                                 .mapToInt(Integer::parseInt)
+                                 .collect(Int2IntOpenHashMap::new,
+                                          (m, value) -> m.mergeInt(value, 1, Integer::sum),
+                                          Int2IntMap::putAll);
     }
 
     @Override

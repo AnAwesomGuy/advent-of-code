@@ -11,7 +11,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 
 @AdventDay(day = 5)
-public final class Day5 implements Puzzle.SingleLine {
+public final class Day5 implements Puzzle {
     private LongLongPair[] ranges;
     private long[] available;
 

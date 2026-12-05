@@ -4,24 +4,27 @@ import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.anawesomguy.adventofcode.AdventDay;
 import net.anawesomguy.adventofcode.InvalidInputException;
-import net.anawesomguy.adventofcode.Puzzle.LineBased;
+import net.anawesomguy.adventofcode.Puzzle;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
+import java.util.stream.Stream;
 
 @AdventDay(day = 1)
-public final class Day1 implements LineBased {
+public final class Day1 implements Puzzle.LineStreamed {
     private final IntList leftColumn = new IntArrayList(1000);
     private final IntList rightColumn = new IntArrayList(1000);
 
     @Override
-    public void input(@NotNull String line) {
-        String[] numbers = StringUtils.split(line);
-        if (numbers.length != 2)
-            throw new InvalidInputException(line);
-        leftColumn.add(Integer.parseInt(numbers[0]));
-        rightColumn.add(Integer.parseInt(numbers[1]));
+    public void input(@NotNull Stream<String> input) {
+        input.forEachOrdered(line -> {
+            String[] numbers = StringUtils.split(line);
+            if (numbers.length != 2)
+                throw new InvalidInputException(line);
+            leftColumn.add(Integer.parseInt(numbers[0]));
+            rightColumn.add(Integer.parseInt(numbers[1]));
+        });
     }
 
     @Override
