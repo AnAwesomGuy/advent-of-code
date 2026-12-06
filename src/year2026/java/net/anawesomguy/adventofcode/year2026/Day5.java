@@ -46,8 +46,9 @@ public final class Day5 implements Puzzle {
         // TODO doesn't work :(
         IntOpenHashSet uniqueNumbers = new IntOpenHashSet(4096);
         for (MicrowaveButton button1 : this.buttons) {
-            if (!(button1 instanceof AppendButton(int digits1)))
+            if (!button1.changesZero())
                 continue; // only the append button does anything when pressed as the first button
+            int digits1 = button1.push(0);
             uniqueNumbers.add(digits1);
             for (MicrowaveButton button2 : this.buttons) {
                 int digits2 = button2.push(digits1);
@@ -70,6 +71,11 @@ public final class Day5 implements Puzzle {
         /// @return the new number after this button has been pressed
         @Range(from = 0, to = Integer.MAX_VALUE)
         int push(@Range(from = 0, to = Integer.MAX_VALUE) int current);
+
+        /// @return {@code this.push(0) != 0}
+        default boolean changesZero() {
+            return false;
+        }
     }
 
     // only the append button does anything when pressed as the first button
@@ -79,7 +85,9 @@ public final class Day5 implements Puzzle {
             return current * 10 + n;
         }
 
-        // public boolean changesZero() { return true; }
+        public boolean changesZero() {
+            return true;
+        }
     }
 
     public record MultiplyButton(@Range(from = 1, to = Integer.MAX_VALUE) int n) implements MicrowaveButton {
@@ -108,6 +116,11 @@ public final class Day5 implements Puzzle {
                 i *= 10;
             } while ((current /= 10) != 0);
             return result;
+        }
+
+        @Override
+        public boolean changesZero() {
+            return original == 0;
         }
     }
 
