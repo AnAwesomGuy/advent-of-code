@@ -323,8 +323,8 @@ public interface AdventOfCode {
             return;
         }
         try {
-            puzzle.input(input);
-        } catch (InvalidInputException e) {
+            puzzle.input(input.stripTrailing());
+        } catch (RuntimeException e) {
             System.err.printf("Exception occurred while supplying input for day %s of %s!%n", day, year);
             e.printStackTrace();
             return;
@@ -402,7 +402,7 @@ public interface AdventOfCode {
             System.err.println("Exception occurred during puzzle input read, cancelling!");
             e.printStackTrace();
             return;
-        } catch (InvalidInputException e) {
+        } catch (RuntimeException e) {
             System.err.printf("Exception occurred while supplying input for day %s of %s!%n", day, year);
             e.printStackTrace();
             return;

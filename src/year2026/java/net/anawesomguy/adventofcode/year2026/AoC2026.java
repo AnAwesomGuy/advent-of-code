@@ -9,12 +9,8 @@ public final class AoC2026 implements AdventOfCode.Annotated {
 
     static void main() {
         // AdventOfCode.main();
-        // AdventOfCode.solvePuzzleWithInput(Day4.class, """
-        //     ?rvvy
-        //     ???
-        //     yvryvv
-        //     rgbrgbrgbr
-        //     """);
-        AdventOfCode.getInputAndSolve(Day4.class);
+        AdventOfCode.solvePuzzleWithInput(Day5.class, """
+            [9] [*9] [/2] [1->9] [oct] [bksp]""");
+        AdventOfCode.getInputAndSolve(Day5.class);
     }
 }
